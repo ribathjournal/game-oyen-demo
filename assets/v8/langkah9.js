@@ -90,7 +90,7 @@ export function penapak(THREE,{root,B,U,G}){const V=THREE.Vector3,Q=THREE.Quater
     f.A.getWorldPosition(a);const ax=a.x-x+x+hx*sisa,az=a.z-z+z+hz*sisa,ay=a.y+P.m*sisa,s=Math.sin(h),c_=Math.cos(h),an=f.k.an,kx=f.P1.x+(c_*an.x+s*an.z)*sk,kz=f.P1.z+(-s*an.x+c_*an.z)*sk,ky=f.P1.y+an.y*sk,mx=f.k.tl*sk*.990,hh=mx*mx-(kx-ax)*(kx-ax)-(kz-az)*(kz-az);f.nl=cl(ay-ky-Math.sqrt(Math.max(.02,hh)),0,.26);};
   const T2=[0,0,0],T3=[0,0,0],campurY=(i,f)=>campur(i,f,T3)[1];
   const tinggi=(f,u)=>{const t=cl((u-f.u0)/Math.max(1e-3,1-f.u0),0,1)*NK,i=Math.min(NK-1,Math.floor(t)),k=t-i,y=f.Y,p0=y[Math.max(0,i-1)],p1=y[i],p2=y[i+1],p3=y[Math.min(NK,i+2)];return p1+.5*k*(p2-p0+k*(2*p0-5*p1+4*p2-p3+k*(3*(p1-p2)+p3-p0)));};
-  P.tapak=(dt,o)=>{const{x,z,h,on,udara}=o,hx=P.hx,hz=P.hz,S=P.S,ya=on&&!udara;P.on+=((ya?1:0)-P.on)*(P.baru?1:Math.min(1,dt*(ya?14:24)));const K=P.on;root.updateMatrixWorld(true);
+  P.tapak=(dt,o)=>{const{x,z,h,on,udara}=o,hx=P.hx,hz=P.hz,S=P.S,ya=on&&!udara;P.on+=((ya?1-(P.lentur||0):0)-P.on)*(P.baru?1:Math.min(1,dt*(ya?14:24)));const K=P.on;root.updateMatrixWorld(true);
     if(K<.01){for(const f of F){ambil(f);f.L.copy(f.pk);f.st=1;f.stp=null;f.siap=0;f.mg=0;}P.turun*=Math.max(0,1-dt*12);P.tv=0;P.mendarat=1;return K;}
     const g=P.g,be=P.be;let perlu=0,molor=0;
     for(const f of F){const i=f.i,fc=(i?.5:0)+P.bA,th=fr(P.fase-fc);
