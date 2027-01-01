@@ -1,5 +1,5 @@
-// Game Oyen v8 · kelompok 9: Kubah Al-Khalili dan sumurnya, Sabil Sya'lan, Sabil Qaitbay, Kubah Musa, Kubah Yusuf Agha, Kursi Sulaiman, Sabil Sultan Sulaiman, dan mastabah-mastabah di tempat aslinya.
-// Bentuknya dibuat dari kode (geo/khalili.py, syalan.py, qaitbay.py, musa.py, yusufagha.py, kursi.py, sulaiman.py, mastabah.py) menurut foto berkalibrasi; lihat NOTES.md. Jangan disunting langsung: ubah geo/kubah9.src.js lalu jalankan geo/rakit9.py susun.
+ 
+ 
 // Berkas ini berdiri sendiri: hanya memakai yang sudah disediakan plaza8.js (bahan batu, daftar tingkat rincian, lampu malam), tidak mengubah isinya.
 const VER='?v=5';
 const b64=s=>{const b=atob(s),n=b.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=b.charCodeAt(i);return u;};

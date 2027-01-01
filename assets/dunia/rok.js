@@ -37,7 +37,7 @@ export function buatRok(THREE,root){
   const jl=jr.length()||.2;jr.normalize();let f=0;
   return{P,B,titik:()=>pk.map(o=>[+(o.ph*57.3).toFixed(0),+o.r.toFixed(3),+o.y.toFixed(3)]),
     // vx,vz: kecepatan di arah badan (m/dtk); vy: naik-turun; lari: 0..1
-    tick(dt,vx=0,vz=0,vy=0,pas=false){dt=Math.min(Math.max(dt,0),.05);f+=dt;lutut(pas?0:SS(2.4,4,vz));/* v8.90: pas = kaki sudah ditapakkan langkah9.js, lututnya jangan diubah lagi */kaki();syarat(false);const sp=Math.hypot(vx,vz);
+    tick(dt,vx=0,vz=0,vy=0,pas=false){dt=Math.min(Math.max(dt,0),.05);f+=dt;lutut(pas?0:SS(2.4,4,vz)); kaki();syarat(false);const sp=Math.hypot(vx,vz);
       for(let k=0;k<N;k++){const p=P[k],s=Math.sin(p.ph),c=Math.cos(p.ph),dr=-(vx*s+vz*c)*.028,na=p.ra-p.oa,kb=SS(.6,4.5,sp)*.020*Math.sin(f*9.5+p.ph*2.0);
         // kain tetangga ikut tertarik sedikit
         let ga=p.a0+Math.max(-.05,Math.min(.22,dr))+Math.max(0,-vy)*.035+kb;ga=Math.max(ga,na);

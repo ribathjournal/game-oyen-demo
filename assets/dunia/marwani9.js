@@ -1,9 +1,5 @@
-/* Game Oyen · MUSHALA AL-MARWANI (dibangun ulang menurut denah Catherwood 1833, ukuran Seligman 2007, dan foto):
-   dua belas garis pilar dengan tiga belas lorong berkubah barel yang lebarnya berbeda-beda, lengkung setengah lingkaran dari batu bekas pakai, lubang tambatan kuda,
-   deret lubang persegi di kaki kubah, jendela tinggi di dinding selatan, mihrab kayu, panggung barat berpagar kayu, kamar Mahd 'Isa, lorong Gerbang Tiga, dan dua gerbang utara.
-   Cahaya siang (jendela, gerbang, lentera atap), bola lampu, dan tabung lampu dihitung sebelumnya lengkap dengan pantulannya lalu disimpan di tiap titik.
-   Karpet dan papan tulisan digambar sendiri dengan kode; huruf Amiri Bold (SIL OFL 1.1). Sumber acuan ada di NOTES.md.
-   Susunan berkas: marwani9.js = kode ini dan bentuk ringan (cukup untuk HP); marwani9r.js = bentuk rinci, hanya diunduh laptop. */
+
+
 const F=-10.60,FW=-9.75,FP=-8.79,FM=-8.90,X0=197.55,X1=279.50,Z0=-60.30,Z1=1.20,ZJ=2.55;
 let VER='?v=1';
 const b64=s=>{const b=atob(s),n=b.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=b.charCodeAt(i);return u;};
@@ -116,9 +112,9 @@ export async function pasang(g){
   const senja=[1.16,.94,.72];let t0=0,dalamLalu=false;
   (V.ext=V.ext||[]).push((dt,q)=>{if((t0-=dt)>0&&!(q&&q.force))return;t0=dalamLalu?.12:.22;dalamLalu=Gr.visible;pilih(q&&q.force);if(!Gr.visible)return;const VU=V.U||{},nt=q&&q.night!=null?q.night:VU.uNight?VU.uNight.value:0,sy=q&&q.sun?q.sun.y:VU.uSunW?VU.uSunW.value.y:.6,si=Math.pow(Math.max(0,1-nt),1.6)*(.30+.70*Math.min(1,Math.max(0,sy)*2.4)),a=Math.max(0,1-Math.max(0,sy)*3.2)*(1-nt),k=si*API.kSiang;U.uSg.value.set(k*.965*(1+(senja[0]-1)*a),k*(1+(senja[1]-1)*a),k*1.06*(1+(senja[2]-1)*a));U.uJd.value.copy(U.uSg.value).multiplyScalar(API.kJendela/API.kSiang).addScalar(.010);const m=API.kLampu+(1-API.kLampu)*Math.min(1,nt*1.3+a*.5),h=m*API.kHangat,d=m*API.kDingin;U.uLh.value.set(h*1.055,h*.905,h*.680);U.uLd.value.set(d*.90,d*.99,d*1.05);});
   const API={ada:1,Gr,GL,unit,luar,benda,bahan:mt,U,pilih,kSiang:8.0,kHangat:4.8,kDingin:4.6,kLampu:.72,kJendela:3.2,G:H.G,rinci:()=>rinci,waktu:Math.round(performance.now()-mulai)};pilih(1);if(typeof window!=='undefined')window.__M9=API;
-  console.log('v8.89 Al-Marwani: '+L.length+' potong di dalam, '+LL.length+' di halaman, '+API.waktu+' ms');
+  console.log(' Al-Marwani: '+L.length+' potong di dalam, '+LL.length+' di halaman, '+API.waktu+' ms');
   // ---------- laptop: bentuk rinci menyusul ----------
-  API.penuh=hp?Promise.resolve(API):(async()=>{const B=await import('./marwani9r.js'+VER),d=await buka(b64(B.D));let i=0;for(const q of B.H.m){const n=q.n.split('~')[0];pasangJala(n,0,geometri(THREE,q,d));if(++i%3===0)await new Promise(r=>setTimeout(r,8));}{const e=await buka(b64(B.DX));for(const q of B.HX.m){pasangLuar(q,e);await new Promise(r=>setTimeout(r,8));}}rinci=true;Gr.updateMatrixWorld(true);GL.updateMatrixWorld(true);pilih(1);console.log('v8.89 Al-Marwani: bentuk rinci terpasang');return API;})().catch(e=>{console.warn('marwani9 rinci gagal, bentuk ringan tetap dipakai',e);return API;});
+  API.penuh=hp?Promise.resolve(API):(async()=>{const B=await import('./marwani9r.js'+VER),d=await buka(b64(B.D));let i=0;for(const q of B.H.m){const n=q.n.split('~')[0];pasangJala(n,0,geometri(THREE,q,d));if(++i%3===0)await new Promise(r=>setTimeout(r,8));}{const e=await buka(b64(B.DX));for(const q of B.HX.m){pasangLuar(q,e);await new Promise(r=>setTimeout(r,8));}}rinci=true;Gr.updateMatrixWorld(true);GL.updateMatrixWorld(true);pilih(1);console.log(' Al-Marwani: bentuk rinci terpasang');return API;})().catch(e=>{console.warn('marwani9 rinci gagal, bentuk ringan tetap dipakai',e);return API;});
   return API;}
 // daftar jendela untuk berkas cahaya di udara
 export const jendelaSinar=()=>RINGAN.S.J.map(q=>[q[0],ZJ,0,-1,q[1],q[2],q[3],q[1],q[1]>.8?18:12]);

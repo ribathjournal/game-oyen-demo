@@ -1,8 +1,5 @@
-/* Game Oyen · BAGIAN DALAM JAMI' AL-QIBLI (dibangun ulang menurut foto): lorong tengah bertujuh lengkung dengan tiang marmer dan medali nama, plafon berukir emas,
-   ruang kubah dengan mozaik, leher berjendela, galeri, dan kubah berukir, dinding kiblat, mihrab Shalahuddin, dan mimbar Nuruddin.
-   Cahaya siang (jendela kaca patri, pintu utara) dan malam (lampu gantung), lengkap dengan pantulannya, dihitung sebelumnya lalu disimpan di tiap titik.
-   Semua ragam hias digambar sendiri dengan kode; huruf Amiri Bold dan Reem Kufi Bold (SIL OFL 1.1). Sumber foto acuan ada di NOTES.md.
-   Susunan berkas: aula9.js = kode ini, bentuk ringan, dan gambar kecil (cukup untuk HP); aula9r.js = bentuk rinci dan gambar besar, hanya diunduh laptop. */
+
+
 const X0=76.9,X1=129.9,Z0=-78.8,ZK=-1.15,CX=103.4,KCZ=-12.2,XB=97.25,XT=109.55;
 let VER='?v=1';
 const b64=s=>{const b=atob(s),n=b.length,u=new Uint8Array(n);for(let i=0;i<n;i++)u[i]=b.charCodeAt(i);return u;};

@@ -4,8 +4,4 @@ Permainan 3D di peramban tentang Oyen, kucing oranye di Masjid Al-Aqsha. Tiga mi
 
 Dibuat oleh: sammy ramadhan
 
-Suara tokoh dibuat komputer dengan Supertonic 3 (Supertone Inc., lisensi OpenRAIL-M).
-
-Kredit data, model, dan tekstur ada di dalam permainan: Pengaturan, lalu "Kredit data dan tekstur".
-
-Hak cipta dilindungi. Kode dan karya dalam repo ini tidak diberi izin untuk disalin, diubah, atau dijual. Data dan aset pihak ketiga tetap mengikuti lisensinya masing-masing.
+Hak cipta dilindungi. Kode dan karya dalam repo ini tidak diberi izin untuk disalin, diubah, atau dijual, kecuali bagian pihak ketiga yang mengikuti lisensinya sendiri. Keterangan hak cipta ada di dalam permainan: Pengaturan, lalu "Hak cipta".

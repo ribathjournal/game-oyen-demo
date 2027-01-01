@@ -24,13 +24,12 @@ return{tambah};})();
 
 // ==== misi_kubah.js ====
 export const MKB=(()=>{
-/* Game Oyen v8.29 · MISI "RAHASIA KUBAH": lima halaman buku gambar seorang arsitek muda di sekitar Kubah Batu.
-   Tiap halaman satu permainan: denah dan tiang, ubin cermin, tinggi dari bayangan, nahwu, dan susunan kubah.
-   Fakta bangunan: catatan/pelataran.md. Ubin Kubah Batu: pemugaran Sultan Sulaiman, 1545 dan sesudahnya (Wikipedia, Museum V&A). */
+
+
 async function tambah(A,MS,{tawar}){
   const G8=window.__GT8,PL=G8&&G8.PL,T_=A.J.alat25;if(!PL||!PL.BD.length||!T_)return;
   const{J,g,siapa,jam}=A,{player,groundH,hp,saveEco}=g,Z=J.Z,{panel,kanvas,bulat,batu,el,STOP,TINTA,FR,HUR,EM}=T_,cl=(v,a,b)=>v<a?a:v>b?b:v,hyp=Math.hypot,PI=Math.PI;
-  /* v8.42: Z.kb adalah pencacah kebaikan; kemajuan misi ini sekarang disimpan di Z.kbh */if(typeof Z.kb==='string')Z.kb=(/1*$/.exec(Z.kb)||[''])[0].length;
+   if(typeof Z.kb==='string')Z.kb=(/1*$/.exec(Z.kb)||[''])[0].length;
   const SAL={n:'Kak Salwa, arsitek',em:'👩‍🎨',o:['mahasiswi',0]},P=Z.kbh=Z.kbh||(Z.kb&&typeof Z.kb==='object'?Z.kb:{}),RUTE=['denah','cermin'];if(typeof Z.kb!=='number')Z.kb=0;
   {const s=document.createElement('style');s.textContent=`#sb25 .hk{display:flex;gap:8px 14px;justify-content:center;flex-wrap:wrap;margin:8px 0}#sb25 .hk>div{display:flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}#sb25 .hk b{min-width:36px;font:700 26px ${FR};text-align:center}#sb25 .hk .nt{width:42px;height:42px;font-size:20px}
 #sb25 .wr{display:flex;gap:10px;justify-content:center;margin:8px 0}#sb25 .wr button{width:52px;height:44px;border:3px solid var(--ink);border-radius:13px;cursor:pointer;font:700 14px ${FR}}#sb25 .wr button.y{outline:4px solid #ffb703;outline-offset:2px}#sb25 .jw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:8px auto}#sb25 .jw .ebtn{margin:0;padding:10px 4px}
@@ -149,15 +148,14 @@ async function tambah(A,MS,{tawar}){
       await c.bicara(SAL,['Selesai! Dua halaman, semuanya hasil matamu dan hitunganmu.','Di halaman terakhir aku menulis satu pertanyaan untuk pembaca. Kamu pembaca pertamanya.']);
       const y=await c.kuis(SAL,{q:'Kubah Batu dilihat dari atas berbentuk apa?',o:['Segi delapan','Segi empat','Segi sebelas'],j:0,e:'Delapan sisi, dengan kubah emas yang bundar di tengahnya.'});if(!y)salah++;
       const w=c.maju;c.maju=null;return{b:salah<=2?3:salah<=6?2:1,waktu:w,koin:90,poin:80,judul:'Arsitek Cilik Al-Aqsha!',baris:[['Halaman selesai','2 dari 2'],['Salah hitung',String(salah)],['Waktu',jam(w)]],pelajaran:'Bangunan di sekitar Kubah Batu dibuat selama lebih dari seribu tahun, dari zaman Umayyah sampai Utsmani. Arsiteknya menghitung, mengukur, dan bermain simetri, sama seperti kamu hari ini.'};}};
-  console.log('v8.29 misi baru: kubah');}
+  console.log(' misi baru: kubah');}
 
 return{tambah};})();
 
 // ==== misi_mimbar.js ====
 export const MMB=(()=>{
-/* Game Oyen v8.31 · MISI "MIMBAR YANG DINANTI": di dalam Jami' Al-Qibli bersama seorang tukang kayu.
-   Menyambung potongan bintang tanpa paku, menghitung simetri putar, mencari empat potongan yang tertinggal di aula, dan menyusun kisah mimbar Nuruddin.
-   Sumber fakta: catatan/aula.md. Pak Idris dan mimbar kecil untuk murid halaqah adalah rekaan. */
+
+
 async function tambah(A,MS,{tawar}){
   const G8=window.__GT8,AU=G8&&G8.AU,T_=A.J.alat25;if(!AU||!AU.BD.length||!T_)return;
   const{J,g,siapa,jam}=A,{player,groundH,hp,saveEco,THREE,scene}=g,Z=J.Z,{panel,kanvas,el,STOP,TINTA,FR,EM}=T_,cl=(v,a,b)=>v<a?a:v>b?b:v,hyp=Math.hypot,PI=Math.PI;
@@ -225,15 +223,14 @@ async function tambah(A,MS,{tawar}){
       if(!await c.kuis(TUK,{q:'Berapa tahun Hijriyah mimbar itu menunggu, dari 564 sampai 583?',o:['19 tahun','9 tahun','29 tahun'],j:0,e:'583 dikurangi 564 sama dengan 19.'}))salah++;
       if(!await c.kuis(TUK,{q:'Apa yang bisa kita tiru dari Nuruddin?',o:['Menyiapkan bagian kita sebelum harinya tiba','Menunggu sampai orang lain yang mulai','Membuat sesuatu supaya dipuji'],j:0,e:'Ia wafat sebelum melihatnya terpasang, tetapi niat dan persiapannya sampai juga.'}))salah++;
       const w=c.maju;c.maju=null;return{b:salah<=2?3:salah<=6?2:1,waktu:w,koin:90,poin:80,judul:'Mimbar kecilnya jadi!',baris:[['Bagian selesai','2 dari 2'],['Bintang ditemukan','3 dari 3'],['Salah atau dibantu',String(salah)],['Waktu',jam(w)]],pelajaran:'Nuruddin memesan mimbar sembilan belas tahun sebelum Al-Aqsha merdeka. Ia tidak sempat melihatnya, tetapi Shalahuddin memasangnya. Persiapan yang sungguh-sungguh tidak pernah sia-sia.'};}};
-  console.log('v8.31 misi baru: mimbar');}
+  console.log(' misi baru: mimbar');}
 
 return{tambah};})();
 
 // ==== misi_emas.js ====
 export const MEM=(()=>{
-/* Game Oyen v8.32 · MISI "EMAS YANG DITOLAK": di dalam Kubah Batu bersama seorang juru lampu.
-   Menghitung tiang dengan pola, menyelidiki tahun di prasasti Kufi, meracik wewangian dengan perbandingan, memasang lempeng emas, lalu mengembalikan uang yang bukan bagiannya.
-   Sumber fakta: catatan/sakhrah.md. Pak Thariq, takaran wewangian, dan bentuk lempengnya rekaan. */
+
+
 async function tambah(A,MS,{tawar}){
   const G8=window.__GT8,SK=G8&&G8.SK,T_=A.J.alat25;if(!SK||!SK.BD.length||!T_)return;
   const{J,g,siapa,jam}=A,{player,groundH,hp,saveEco,THREE,scene}=g,Z=J.Z,{panel,kanvas,el,STOP,TINTA,FR,EM}=T_,cl=(v,a,b)=>v<a?a:v>b?b:v,hyp=Math.hypot,PI=Math.PI,[PX,PY,PZ]=SK.pusat();
@@ -358,7 +355,7 @@ async function tambah(A,MS,{tawar}){
       await c.bicara(LMP,['Oh ya, tentang jumlah sisanya, kitab-kitab tidak sama. Ada yang menulis seratus ribu, ada yang lebih. Tetapi kisah penolakannya sama.','Satu pertanyaan terakhir sebelum lampu dinyalakan.']);
       if(!await c.kuis(LMP,{q:'Mengapa Raja’ dan Yazid menolak hadiah itu?',o:['Mereka membangunnya karena Allah','Mereka mengira emasnya palsu','Mereka ingin hadiah yang lebih besar'],j:0,e:'Mereka sudah berniat sejak awal, dan tidak mencari imbalan dari khalifah.'}))salah++;
       const w=c.maju;c.maju=null;c.tugas('Lampu Kubah Batu dinyalakan','🪔 Besok anak-anak madrasah datang');c.tunjuk(keliling);J.bunyi([523,659,784,1047,1319],.16,.05);await c.jeda(6.2);c.tunjuk(null);return{b:salah<=2?3:salah<=6?2:1,waktu:w,koin:90,poin:80,judul:'Lampunya menyala semua!',baris:[['Bagian selesai','2 dari 2'],['Koin yang dikembalikan','30 dari 30'],['Salah atau dibantu',String(salah)],['Waktu',jam(w)]],pelajaran:'Raja’ bin Haywah dan Yazid bin Sallam memegang harta yang sangat banyak, tetapi tidak mengambil yang bukan bagiannya. Amanah tetap dijaga, juga ketika tidak ada orang yang tahu.'};}};
-  console.log('v8.32 misi baru: emas');}
+  console.log(' misi baru: emas');}
 
 return{tambah};})();
 

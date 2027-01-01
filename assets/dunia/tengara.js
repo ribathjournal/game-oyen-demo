@@ -1,14 +1,14 @@
-/* Game Oyen v8.8 · TENGARA: bangunan penanda kota yang bentuknya khas, supaya kota bisa dikenali dari jauh.
-   Dibuat dari bentuk dasar (balok, silinder, kubah) dalam satu bahan; ukuran mendekati aslinya, rinciannya disederhanakan. */
+
+
 export function tengara({THREE,V,hp,ID,groundH}){
   const H=(x,z)=>V.C.H(x,z),W={batu:[.60,.515,.395,0],putih:[.585,.545,.455,.15],tua:[.47,.40,.30,.30],timah:[.205,.235,.265,1],kelabu:[.42,.43,.42,1],emas:[.86,.56,.13,2],gelap:[.030,.032,.038,3],nyala:[.030,.032,.038,3.3],/* jendela yang lampunya menyala di malam hari */besi:[.11,.115,.12,1],bata:[.46,.175,.085,4],mozaik:[.80,.60,.26,2],marmer:[.63,.60,.535,1]};
   const mat=V.patch(new THREE.MeshStandardMaterial({roughness:.9}),'tengara88',{vHead:'attribute vec4 aW;varying vec4 vW8;',vBody:'vW8=aW;',fHead:'varying vec4 vW8;uniform sampler2DArray tWc,tWn;',surf:`
 vec3 n=normalize(vNw),c=vW8.rgb;float j=floor(vW8.a+.5);vec4 a=texture2D(tNoi,vPw.xz/19.+vPw.y/27.),b=texture2D(tNoi,(vPw.xy+vPw.zz)/4.3);v8N=n;
-if(j<.5){/* v8.19: batu bertekstur foto; .15 = batu halus, .30 = batu tua */bool up=abs(n.y)>.7,sx=abs(n.x)>abs(n.z);vec2 q=up?vPw.xz:(sx?vec2(-vPw.z*sign(n.x),-vPw.y):vec2(vPw.x*sign(n.z),-vPw.y));float ly=vW8.a>.22?0.:vW8.a>.08?2.:0.,tl=ly>1.?2.7:3.15;vec2 gx=dFdx(q)/tl,gy=dFdy(q)/tl;vec3 uv=vec3(q/tl,ly),s=textureGrad(tWc,uv,gx,gy).rgb,w=textureGrad(tWn,uv,gx,gy).rgb;vec3 T=up?vec3(1.,0.,0.):(sx?vec3(0.,0.,-sign(n.x)):vec3(sign(n.z),0.,0.)),B=up?vec3(0.,0.,-1.):vec3(0.,1.,0.);float vd=length(vViewPosition);
+if(j<.5){/* batu bertekstur foto; .15 = batu halus, .30 = batu tua */bool up=abs(n.y)>.7,sx=abs(n.x)>abs(n.z);vec2 q=up?vPw.xz:(sx?vec2(-vPw.z*sign(n.x),-vPw.y):vec2(vPw.x*sign(n.z),-vPw.y));float ly=vW8.a>.22?0.:vW8.a>.08?2.:0.,tl=ly>1.?2.7:3.15;vec2 gx=dFdx(q)/tl,gy=dFdy(q)/tl;vec3 uv=vec3(q/tl,ly),s=textureGrad(tWc,uv,gx,gy).rgb,w=textureGrad(tWn,uv,gx,gy).rgb;vec3 T=up?vec3(1.,0.,0.):(sx?vec3(0.,0.,-sign(n.x)):vec3(sign(n.z),0.,0.)),B=up?vec3(0.,0.,-1.):vec3(0.,1.,0.);float vd=length(vViewPosition);
 v8N=normalize(n+(T*(w.x*2.-1.)+B*(w.y*2.-1.))*(1.-.65*smoothstep(50.,220.,vd)));c=mix(vec3(dot(c,vec3(.34))),c,.30)*s*1.98*(.80+.40*(a.r*.6+b.g*.4));c=mix(c,c*vec3(.70,.63,.52),smoothstep(.52,.80,a.g*.7+b.r*.3)*.6);v8R=max(.62,w.z);}
 else if(j<1.5){c*=.82+.36*(a.r*.5+b.g*.5);v8R=.62;}
 else if(j<2.5){c*=.88+.24*b.g;v8R=.27;v8Mt=1.;}
-else if(j>3.5){/* v8.46: genting tanah liat berbaris menurut kemiringan atap */vec2 d=normalize(n.xz+vec2(1e-5));float s=dot(vPw.xz,d)/max(.3,n.y),u=dot(vPw.xz,vec2(-d.y,d.x)),px=max(length(dFdx(vPw.xz)),length(dFdy(vPw.xz))),f=1.-smoothstep(.05,.16,px);vec2 g=vec2(u/.23,s/.34),k=floor(g),r=g-k;float w=h01(int(k.x),int(k.y),7),lb=cos((r.x-.5)*6.2832);c*=mix(.86,.66+.42*w,f)*(.82+.36*(a.r*.5+b.g*.5));c=mix(c,vec3(.30,.20,.13),smoothstep(.55,.85,a.g*.6+b.b*.4)*.45);
+else if(j>3.5){/* genting tanah liat berbaris menurut kemiringan atap */vec2 d=normalize(n.xz+vec2(1e-5));float s=dot(vPw.xz,d)/max(.3,n.y),u=dot(vPw.xz,vec2(-d.y,d.x)),px=max(length(dFdx(vPw.xz)),length(dFdy(vPw.xz))),f=1.-smoothstep(.05,.16,px);vec2 g=vec2(u/.23,s/.34),k=floor(g),r=g-k;float w=h01(int(k.x),int(k.y),7),lb=cos((r.x-.5)*6.2832);c*=mix(.86,.66+.42*w,f)*(.82+.36*(a.r*.5+b.g*.5));c=mix(c,vec3(.30,.20,.13),smoothstep(.55,.85,a.g*.6+b.b*.4)*.45);
 c*=1.-f*(.55*smoothstep(.86,.99,r.y)+.38*smoothstep(-.35,-1.,lb));v8N=normalize(n+vec3(-d.y,0.,d.x)*sin((r.x-.5)*6.2832)*-.42*f+vec3(d.x,0.,d.y)*.16*f*(1.-r.y));v8R=.78;}
 else{v8R=.25;v8E+=vec3(1.,.62,.28)*uNight*step(3.15,vW8.a)*(.42+.20*b.r);}
 diffuseColor.rgb=c;v8AO=1.;`});
@@ -27,7 +27,7 @@ diffuseColor.rgb=c;v8AO=1.;`});
   const bawang=(r,y,k=1)=>[[.62,0],[.80,.10],[.97,.30],[1,.48],[.93,.72],[.74,.98],[.46,1.24],[.22,1.48],[.08,1.72],[.0001,1.95]].map(([a,b])=>[a*r,y+b*r*k]);
   // jendela lengkung gelap menempel di dinding: pusat bawah (x,y), menghadap sumbu lokal arah 0..3
   const jendela=(o,ar,x,y,lb,tg,jr,w=W.gelap)=>{const n=7,f=(u,v,e=.02)=>{const q=ar===0?[u,jr+e]:ar===1?[jr+e,-u]:ar===2?[-u,-jr-e]:[-jr-e,u];return pos(o,q[0],y+v,q[1]);},b=lb/2,L=[[-b,0],[b,0],[b,tg-b]];for(let i=1;i<n;i++){const t=i/n*Math.PI;L.push([b*Math.cos(t),tg-b+b*Math.sin(t)]);}L.push([-b,tg-b]);let wi=w;if(w===W.gelap){const q=pos(o,x,0,ar),h=Math.sin(q[0]*12.9898+q[2]*78.233+y*37.719+ar*4.1)*43758.5453;if(h-Math.floor(h)>.46)wi=W.nyala;}for(let i=1;i<L.length-1;i++)tri(f(x+L[0][0],L[0][1]),f(x+L[i][0],L[i][1]),f(x+L[i+1][0],L[i+1][1]),wi);
-    // v8.19 · bingkai batu yang menonjol, ambang, dan teralis, supaya jendelanya berdalam
+     
     if(w!==W.gelap||lb<.45)return;const lf=Math.min(.20,lb*.17),B=W.putih,S=[...L.slice(1),L[0]],O=S.map(([u,v])=>{if(v<=tg-b+1e-6)return[u+Math.sign(u)*lf,v];const t=Math.atan2(v-(tg-b),u);return[(b+lf)*Math.cos(t),tg-b+(b+lf)*Math.sin(t)];}),kw=(p,q,r,t,k)=>{tri(p,q,r,k);tri(p,r,t,k);},F=(p,e)=>f(x+p[0],p[1],e);
     for(let i=0;i<S.length-1;i++){kw(F(S[i],.11),F(O[i],.11),F(O[i+1],.11),F(S[i+1],.11),B);kw(F(S[i],.11),F(S[i+1],.11),F(S[i+1],.02),F(S[i],.02),B);kw(F(O[i+1],.11),F(O[i],.11),F(O[i],-.02),F(O[i+1],-.02),B);}
     {const c=b+lf+.05,p=(u,v,e)=>f(x+u,v,e);kw(p(-c,-.18,.17),p(c,-.18,.17),p(c,0,.17),p(-c,0,.17),B);kw(p(-c,0,.17),p(c,0,.17),p(c,0,0),p(-c,0,0),B);}
@@ -71,7 +71,7 @@ diffuseColor.rgb=c;v8AO=1.;`});
   // menara tinggi di puncak Bukit Zaitun dan menara RS Al-Muththala'
   const lapang=(x0,z0,s,R=46)=>{for(let r=0;r<R;r+=2.5)for(let k=0;k<20;k++){const a=k/20*6.283+r,x=x0+Math.cos(a)*r,z=z0+Math.sin(a)*r;let ok=true;for(let i=-1;i<=1&&ok;i++)for(let j=-1;j<=1&&ok;j++){const X=x+i*s,Z=z+j*s;if(V.idAt(X,Z)||V.dRoad(X,Z)<2.4||V.dPath(X,Z)<1.2)ok=false;}if(ok)return[x,z];}return null;};
   jadi('menara-thur',()=>{const p=lapang(1236,-158,6.5);if(!p)return;const[x,z]=p,y=H(x,z),o={x,z,r:.1};kotak(o,8.4,y-4,y+5,W.putih);kotak(o,7.2,y+5,y+20,W.putih);for(const[s,a,b]of[[6.6,20,32],[6.0,32,43],[5.4,43,52]]){kotak(o,s*1.12,y+a,y+a+.5,W.marmer,1);kotak(o,s,y+a+.5,y+b,W.putih);empat(o,y+a+2,s*.24,(b-a)*.66,s/2,[-s*.2,s*.2]);}empat(o,y+9,1.0,3.4,3.6);empat(o,y+15,1.0,3.4,3.6);kotak(o,6.1,y+52,y+52.5,W.marmer,1);putar(o,0,0,[[4.2,y+52.5],[3.0,y+55],[.001,y+63]],4,W.timah,false);blok.push([x,z,5.2]);});
-  // v8.46 · RS Al-Muththala' (Augusta Victoria, 1910) di tapaknya yang sebenarnya: bangunan besar mengelilingi halaman, gereja di selatannya, dan menara lonceng sekitar 50 m
+   
   /* bidang bebas; ar = arah hadap setempat, urutan titiknya dibalik sendiri bila perlu */const lereng=(o,A,w,ar=[0,1,0])=>{for(let q of A){const[a,b,c]=q,u=b.map((v,i)=>v-a[i]),v=c.map((e,i)=>e-a[i]);if((u[1]*v[2]-u[2]*v[1])*ar[0]+(u[2]*v[0]-u[0]*v[2])*ar[1]+(u[0]*v[1]-u[1]*v[0])*ar[2]<0)q=q.slice().reverse();const P=q.map(e=>pos(o,...e));P[3]?quad(P[0],P[1],P[2],P[3],w):tri(P[0],P[1],P[2],w);}};
   // atap genting: limas(x0,z0,x1,z1,y,t,m) = perisai dengan bubungan di sumbu panjang, m = jarak bubungan dari ujung
   const limas=(o,x0,z0,x1,z1,y,t,m,w=W.bata)=>{const X=x1-x0>=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2,a=X?[x0+m,y+t,cz]:[cx,y+t,z0+m],b=X?[x1-m,y+t,cz]:[cx,y+t,z1-m],P=[x0,y,z0],Q=[x1,y,z0],R=[x1,y,z1],S=[x0,y,z1];lereng(o,X?[[S,R,b,a],[Q,P,a,b],[P,S,a],[R,Q,b]]:[[R,Q,a,b],[P,S,b,a],[Q,P,a],[S,R,b]],w);};
@@ -86,7 +86,7 @@ diffuseColor.rgb=c;v8AO=1.;`});
     const k={...pos2(o,17,32.4),r:o.r},s=9.4,t=g;kotak(k,s*1.06,t-4,t+7,W.putih);kotak(k,s,t+7,t+30,W.putih);for(const f of[12,18,24])empat(k,t+f,.95,3.0,s/2,[-2.0,2.0]);for(const sx of[-1,1])for(const sz of[-1,1])balok(k,sx*s/2-(sx>0?.9:.35),t+7,sz*s/2-(sz>0?.9:.35),sx*s/2+(sx>0?.35:.9),t+30,sz*s/2+(sz>0?.35:.9),W.batu);
     kotak(k,s*1.12,t+30,t+30.7,W.marmer,1);kotak(k,s*.96,t+30.7,t+39.4,W.putih);empat(k,t+32,1.45,5.6,s*.48,[-2.7,0,2.7]);kotak(k,s*1.10,t+39.4,t+40.1,W.marmer,1);for(const sx of[-1,1])for(const sz of[-1,1]){const c={...pos2(k,sx*s*.46,sz*s*.46),r:k.r};kotak(c,1.5,t+40.1,t+42.4,W.putih);putar(c,0,0,[[1.15,t+42.4],[.001,t+44.8]],4,W.timah,false);}
     putar(k,0,0,[[5.9,t+40.1],[5.0,t+42.0],[.001,t+50]],4,W.timah,false);});
-  // v8.46 · Stasiun Kereta Al-Quds (1892) di tapaknya yang sebenarnya: bagian tengah dua lantai, dua sayap satu lantai, atap genting, dan peron beratap di sisi rel (barat)
+   
   jadi('stasiun',()=>{const q=dekatB(-1107,717,24,600);if(!q)return;const b=q.b,y=b.roof,o={x:-1106.95,z:717.35,r:1.4278},Hd=(x,z)=>{const p=pos(o,x,0,z);return H(p[0],p[2]);},KY=[.33,.20,.105,1],e=y+.55;let gE=-1e9,gB=-1e9;for(let x=-25;x<=25;x+=5){gE=Math.max(gE,Hd(x,10));gB=Math.max(gB,Hd(x,-10.2));}const yB=gB+.12;
     /* dinding batu setipis mungkin supaya kamera pemain tidak masuk ke baliknya */selubung(b,W.putih,{naik:.55,jarak:99,baris:[],tebal:.10});balok(o,-8.8,Math.min(gE,gB)-2,-8.85,8.8,y+5.7,8.85,W.putih);
     for(const[z0,z1]of[[-9.2,-8.55],[8.55,9.2]])for(const[x0,x1]of[[-27.0,-8.8],[8.8,27.0]])balok(o,x0,e-.12,z0,x1,e+.2,z1,W.marmer,1);for(const[x0,x1]of[[-27.1,-26.65],[26.65,27.1]])balok(o,x0,e-.12,-9.2,x1,e+.2,9.2,W.marmer,1);
@@ -105,12 +105,11 @@ diffuseColor.rgb=c;v8AO=1.;`});
   V.G.add(G);if(V.addTrees)V.addTrees([]);// susun ulang perabot dinding: bangunan berselubung tidak memakai balkon dan pendingin udara
   // menara yang berdiri di tanah menghalangi jalan
   const kena=(x,z)=>{for(const[a,b,r,o,u,v]of blok){const dx=x-a,dz=z-b;if(Math.abs(dx)>24||Math.abs(dz)>24)continue;if(o){const c=Math.cos(o.r),s=Math.sin(o.r),X=dx*c-dz*s,Z=dx*s+dz*c;if(Math.abs(X)<u+.4&&Math.abs(Z)<v+.4)return true;}else if(Math.max(Math.abs(dx),Math.abs(dz))<r+.4)return true;}return false;};(window.__EB=window.__EB||[]).push(kena);
-  console.log('v8.8 tengara: '+L.map(q=>q[0]+' '+q[1]).join(', '));return{G,L,blok,mat};
+  console.log(' tengara: '+L.map(q=>q[0]+' '+q[1]).join(', '));return{G,L,blok,mat};
 }
 
-/* ===== v8.13 · TEMBOK DAN GERBANG KOTA TUA =====
-   Tembok dibangun ulang menerus (sudut bersambung), menara lebih tinggi dari tembok, parapet dan gerigi di sisi luar, celah panah, balkon pertahanan.
-   Gerbang memakai letak dan arah bukaan yang sebenarnya: Bab Al-Amud di antara dua menaranya, Bab Al-Khalil berbelok di dalam menara. */
+
+
 export function tembok({THREE,V,PA,WP,OLDCITY,inPoly,lewat,puncak,gates,hp,world}){
   const H=(x,z)=>V.C.H(x,z),hyp=Math.hypot,CH=new Map(),kena=[],L_=[];let B=null,yg=0,yt=0,kd=1,tt=1,nt=0;
   const petak=(x,z)=>{const k=Math.floor(x/240)+','+Math.floor(z/240);let b=CH.get(k);if(!b)CH.set(k,b={P:[],N:[],A:[]});return B=b;};
@@ -232,4 +231,4 @@ export function tembok({THREE,V,PA,WP,OLDCITY,inPoly,lewat,puncak,gates,hp,world
   siapGerbang();ruas();for(const g of GT){try{BUAT[g.id]&&BUAT[g.id](g);}catch(e){console.error('gerbang '+g.id,e);}sr=0;}try{tangga();}catch(e){console.error('tangga amud',e);}
   let n=0;for(const[k,b]of CH){if(!b.P.length)continue;const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(b.P,3));{const m=b.N.length/3,a=new Int8Array(m*4);for(let i=0;i<m;i++){a[i*4]=Math.round(b.N[i*3]*127);a[i*4+1]=Math.round(b.N[i*3+1]*127);a[i*4+2]=Math.round(b.N[i*3+2]*127);}G.setAttribute('normal',new THREE.BufferAttribute(a,4,true));}G.setAttribute('aG',new THREE.Float32BufferAttribute(b.A,4));G.computeBoundingSphere();const m=new THREE.Mesh(G,V.cwMat);m.name='Tembok813-'+k;m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;m.raycast=()=>{};Object.assign(m.userData,{v8:1,k80:1,noChunk:1});m.layers.enable(7);world.add(m);n++;}
   CH.clear();B=null;(window.__EB=window.__EB||[]).push((x,z)=>{for(const f of kena)if(f(x,z))return true;return false;});
-  V.TB813=1;const r={segitiga:nt,petak:n,menara:menara.length,jalur:jalur.length,gerbang:GT,lok,pos,kena,L:L_};window.__TB=r;console.log('v8.13 tembok: '+nt+' segitiga, '+n+' petak, '+menara.length+' menara, gerbang '+GT.map(g=>g.id).join(' '));return r;}
+  V.TB813=1;const r={segitiga:nt,petak:n,menara:menara.length,jalur:jalur.length,gerbang:GT,lok,pos,kena,L:L_};window.__TB=r;console.log(' tembok: '+nt+' segitiga, '+n+' petak, '+menara.length+' menara, gerbang '+GT.map(g=>g.id).join(' '));return r;}

@@ -1,5 +1,5 @@
-/* Game Oyen v8.4 · MEDAN: badan jalan diratakan (kupasan & timbunan), tanah kota digambar per petak dengan rincian menurut jarak.
-   Profil tinggi jalan dihitung di muka (medan8.js) dari Copernicus DEM: dihaluskan, sambungan antarjalan disamakan, tanjakan dibatasi. */
+
+
 export const RW=[14,10,6.8,4.6,2.0],BAHU=2.6;             // lebar aspal per kelas; trotoar 2,2 m + 0,4 m
 const kn=(x,z)=>Math.round(x*10)*1000003+Math.round(z*10);
 // ---- daftar ruas jalan kendaraan (sama dengan daftar di kota.js), dipecah tiap ≤ 8 m; ditambah jalur kuda ----
@@ -114,7 +114,7 @@ export function rambuKuda({THREE,V,C,H,at}){
       for(let D=9;D<30;D+=1.5){const px=x-fx*D-fz*(s.w/4+.55),pz=z-fz*D+fx*(s.w/4+.55);if(!V.kerb(px,pz)||V.dWall(px,pz)<.5||at(0,px,pz)<.25)continue;if(!ada(px,pz))tempat.push([px,pz,Math.atan2(-fx,-fz)]);break;}}
   if(I.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('aU',new THREE.Float32BufferAttribute(U,2));const n=new Float32Array(P.length);for(let i=1;i<n.length;i+=3)n[i]=1;g.setAttribute('normal',new THREE.BufferAttribute(n,3));g.setIndex(I);if((P[I[1]*3+2]-P[I[0]*3+2])*(P[I[2]*3]-P[I[0]*3])-(P[I[1]*3]-P[I[0]*3])*(P[I[2]*3+2]-P[I[0]*3+2])<0){I.reverse();g.setIndex(I);}const m=new THREE.Mesh(g,mA);m.receiveShadow=true;m.renderOrder=1;m.userData.k80=1;m.userData.noAO=1;m.name='Marka8Kuda';G.add(m);}
   if(tempat.length){const o=new THREE.Object3D(),buat=(g,m)=>{const im=new THREE.InstancedMesh(g,m,tempat.length);tempat.forEach(([x,z,r],i)=>{o.position.set(x,H(x,z)+V.HK_,z);o.rotation.y=r;o.updateMatrix();im.setMatrixAt(i,o.matrix);});im.castShadow=im.receiveShadow=true;im.frustumCulled=false;im.userData.k80=1;im.userData.noChunk=1;im.name='RambuKuda8';G.add(im);};V.HK_=.12;buat(gT,new THREE.MeshStandardMaterial({color:0x8d9196,roughness:.55,metalness:.3}));buat(gP,new THREE.MeshStandardMaterial({map:tR,roughness:.5}));}
-  V.G.add(G);V.rambuK=tempat;console.log('v8 silang kuda '+V.silang.length+' · rambu '+tempat.length);return G;}
+  V.G.add(G);V.rambuK=tempat;console.log('silang kuda '+V.silang.length+' · rambu '+tempat.length);return G;}
 // ---- alat potong geometri dunia lama di tepi jalan ----
 // potong(): simpan bagian segitiga dengan f(x,z)<=0 (x,z dunia); buang(): buang gugus segitiga utuh yang menyentuh f>0
 export function potong(THREE,geo,mw,f,maks=2.5){const p=geo.attributes.position,n=geo.attributes.normal,c=geo.attributes.color,ix=geo.index,v=new THREE.Vector3(),P=[],N=[],K=[],cs=c?c.itemSize:0;
